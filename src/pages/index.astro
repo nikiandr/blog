@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import Career from "../components/Career.astro";
 import Layout from "../layouts/layout.astro";
 
 const title = "Nikita Fordui";
@@ -17,25 +18,26 @@ const recentPosts = allBlogPosts
 
 <Layout title={title}>
   <!-- Hero / Introduction -->
-  <header class="mb-20">
+  <header class="mb-10 sm:mb-12">
     <h1
-      class="text-4xl md:text-5xl font-normal text-ink dark:text-ink_dark tracking-tight mb-8"
+      class="text-4xl md:text-5xl font-normal text-ink dark:text-ink_dark tracking-tight mb-6"
     >
       Nikita Fordui
     </h1>
     <p
       class="text-xl md:text-[1.35rem] text-ink-600 dark:text-ink_dark-300 leading-relaxed max-w-[38rem]"
     >
-      Currently - Founding Engineer @ Crosscheck. In general - software
-      developer trying to find a place between art, science and teaching which I
-      can spend my life on.
+      I’m a software developer trying to find a place between art, science
+      and teaching where I can spend my life.
     </p>
   </header>
 
+  <Career />
+
   <!-- Writing -->
-  <section class="mb-20">
+  <section class="mb-10 sm:mb-12">
     <h2
-      class="text-sm font-sans text-ink-400 dark:text-ink_dark-500 uppercase tracking-wider mb-6"
+      class="text-sm font-sans text-ink-400 dark:text-ink_dark-500 uppercase tracking-wider mb-4"
     >
       Best Work
     </h2>
@@ -77,7 +79,7 @@ const recentPosts = allBlogPosts
       Photos
     </a>
     <a
-      href="/about-me"
+      href="/"
       class="hover:text-accent dark:hover:text-accent_dark transition-colors duration-300"
       data-astro-prefetch
     >

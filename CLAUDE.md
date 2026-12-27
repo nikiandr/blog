@@ -57,12 +57,11 @@ Dark mode is implemented with:
 ### Page Structure
 
 - **`src/layouts/layout.astro`**: Base layout with dark mode script, favicon links, and TopBar navigation
-- **`src/pages/index.astro`**: Homepage
+- **`src/pages/index.astro`**: Homepage with introduction and career history
 - **`src/pages/blog/index.astro`**: Blog listing page
 - **`src/pages/blog/[slug].astro`**: Individual blog post with table of contents
 - **`src/pages/photos/index.astro`**: Photo albums listing
 - **`src/pages/photos/[album].astro`**: Individual photo album gallery
-- **`src/pages/about-me/index.astro`**: About page
 - **`src/pages/contact/index.astro`**: Contact page
 
 Blog posts include a sticky table of contents on desktop that's pushed into the right margin space using negative margins.

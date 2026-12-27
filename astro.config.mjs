@@ -7,5 +7,6 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   integrations: [tailwind(), mdx(), react()],
+  redirects: { "/about-me": "/" },
   prefetch: true,
 });

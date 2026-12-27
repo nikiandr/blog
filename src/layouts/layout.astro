@@ -7,7 +7,6 @@
   import "@fontsource/inter-tight/600.css";
   import { ClientRouter } from "astro:transitions";
   import Footer from "../components/Footer.astro";
-  import ThemeToggle from "../components/ThemeToggle.astro";
   import "../styles/global.css";
 
   type Props = {
@@ -18,7 +17,7 @@
   const currentPath = Astro.url.pathname;
 
   const navItems = [
-    { label: "About", href: "/about-me" },
+    { label: "About", href: "/" },
     { label: "Blog", href: "/blog" },
     { label: "Photos", href: "/photos" },
     { label: "Contact", href: "/contact" },
@@ -88,103 +87,33 @@
     <header
       class="sticky top-0 z-40 bg-paper/95 dark:bg-paper_dark/95 backdrop-blur-sm border-b border-border/30 dark:border-border-dark/30 transition-colors duration-300"
     >
-      <div class="max-w-2xl mx-auto px-6 py-4">
-        <div class="flex items-center justify-between">
-          <!-- Site Title -->
+      <nav class="max-w-2xl mx-auto px-6 py-4 flex flex-wrap items-center gap-x-5 sm:gap-x-6 gap-y-2 font-sans text-sm">
+        {navItems.map((item) => (
           <a
-            href="/"
-            class="text-lg font-medium text-ink dark:text-ink_dark hover:text-accent dark:hover:text-accent_dark transition-colors duration-300 font-sans"
+            href={item.href}
+            data-astro-prefetch
+            class={`transition-colors duration-300 ${
+              isActive(item.href)
+                ? "text-accent dark:text-accent_dark font-medium"
+                : "text-ink-500 dark:text-ink_dark-400 hover:text-accent dark:hover:text-accent_dark"
+            }`}
           >
-            Nikita Fordui
+            {item.label}
           </a>
-
-          <!-- Navigation -->
-          <nav class="hidden sm:flex items-center gap-6 font-sans text-sm">
-            {navItems.map((item) => (
-              <a
-                href={item.href}
-                data-astro-prefetch
-                class={`transition-colors duration-300 ${
-                  isActive(item.href)
-                    ? "text-accent dark:text-accent_dark font-medium"
-                    : "text-ink-500 dark:text-ink_dark-400 hover:text-accent dark:hover:text-accent_dark"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-            <ThemeToggle/>
-          </nav>
-
-          <!-- Mobile menu button -->
-          <button
-            id="mobile-menu-btn"
-            class="sm:hidden p-2 -mr-2 text-ink-500 dark:text-ink_dark-400 hover:text-ink dark:hover:text-ink_dark transition-colors"
-            aria-label="Toggle menu"
-          >
-            <svg
-              class="w-5 h-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Mobile Navigation -->
-        <nav
-          id="mobile-nav"
-          class="sm:hidden hidden pt-4 pb-2 border-t border-border/30 dark:border-border-dark/30 mt-4 font-sans text-sm"
-        >
-          <div class="flex flex-col gap-3">
-            {navItems.map((item) => (
-              <a
-                href={item.href}
-                data-astro-prefetch
-                class={`py-1 transition-colors duration-300 ${
-                  isActive(item.href)
-                    ? "text-accent dark:text-accent_dark font-medium"
-                    : "text-ink-500 dark:text-ink_dark-400"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-            <div class="pt-2">
-              <ThemeToggle/>
-            </div>
-          </div>
-        </nav>
-      </div>
+        ))}
+      </nav>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow max-w-2xl mx-auto px-6 py-12 md:py-20 w-full">
+    <main
+      class:list={[
+        "flex-grow max-w-2xl mx-auto px-6 pb-12 md:pb-20 w-full",
+        currentPath === "/" ? "pt-10 sm:pt-12" : "pt-12 md:pt-20",
+      ]}
+    >
       <slot/>
     </main>
 
     <Footer/>
-
-    <!-- Mobile Menu Script -->
-    <script>
-      function initMobileMenu() {
-        const btn = document.getElementById("mobile-menu-btn");
-        const nav = document.getElementById("mobile-nav");
-
-        btn?.addEventListener("click", () => {
-          nav?.classList.toggle("hidden");
-        });
-      }
-
-      initMobileMenu();
-      document.addEventListener("astro:after-swap", initMobileMenu);
-    </script>
   </body>
 </html>

@@ -1,0 +1,55 @@
+---
+const roles = [
+  {
+    company: "Crosscheck",
+    title: "Co-founder, Founding Engineer",
+    dates: "Feb 2024 – Oct 2026",
+    description:
+      "I worked on building AI-based tools for automating regulations compliance preparation for companies",
+  },
+  {
+    company: "University of Tartu",
+    title: "Research Assistant, Autonomous Driving Lab",
+    dates: "Sep 2023 – Feb 2024",
+    description:
+      "I worked on training transformer neural networks for autonomous driving",
+  },
+  {
+    company: "Better Medicine",
+    title: "Computer Vision Research Engineer",
+    dates: "Nov 2022 – Apr 2023",
+    description:
+      "I trained 3D models to find and outline kidney tumors in CT scans.",
+  },
+  {
+    company: "EY",
+    title: "Technology Consultant",
+    dates: "Jan 2021 – Oct 2021",
+    description:
+      "Mostly made presentations and documents to help companies function better.",
+  },
+];
+---
+
+<section class="mb-10 sm:mb-12" aria-labelledby="career">
+  <h2
+    id="career"
+    class="text-sm font-sans text-ink-400 dark:text-ink_dark-500 uppercase tracking-wider mb-4"
+  >
+    Career
+  </h2>
+  <ol class="space-y-7">
+    {roles.map(({ company, title, dates, description }) => (
+      <li>
+        <div class="flex flex-col-reverse sm:flex-row sm:items-baseline sm:justify-between gap-1">
+          <h3 class="text-xl font-normal text-ink dark:text-ink_dark">{company}</h3>
+          <span class="font-sans text-sm tabular-nums text-ink-500 dark:text-ink_dark-400">
+            {dates}
+          </span>
+        </div>
+        <p class="font-sans text-ink-600 dark:text-ink_dark-300">{title}</p>
+        <p class="mt-2 leading-relaxed text-ink-500 dark:text-ink_dark-400">{description}</p>
+      </li>
+    ))}
+  </ol>
+</section>
